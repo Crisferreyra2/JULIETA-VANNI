@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julieta Vanni · Salón de Belleza</title>
+  <meta name="description" content="Julieta Vanni Salón de Belleza — Tratamientos faciales, corporales, masajes y más. Conectá con tu bienestar y resaltá tu belleza natural." />
+  <meta name="keywords" content="salón de belleza, tratamientos faciales, depilación, masajes, estética, Julieta Vanni" />
+  <meta property="og:title" content="Julieta Vanni · Salón de Belleza" />
+  <meta property="og:description" content="Conectá con tu bienestar y resaltá tu belleza natural." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --nude: #e8d5c4;
+      --nude-light: #f5ede4;
+      --beige: #f0e6d8;
+      --rose: #d4a0a0;
+      --rose-light: #ecc8c8;
+      --gold: #c9a96e;
+      --gold-dark: #a8854a;
+      --cream: #faf7f3;
+      --white: #ffffff;
+      --black: #111010;
+      --gray: #6b6360;
+      --gray-light: #c5b8b3;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Jost', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ===== NAVBAR ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav.scrolled {
+      background: rgba(250, 247, 243, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(180,150,120,0.12);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.18));
+    }
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .nav-logo-name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--black);
+      letter-spacing: 0.03em;
+    }
+    .nav-logo-sub {
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--black);
+      font-weight: 300;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--black);
+      color: var(--white) !important;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.15em !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--black);
+      transition: all 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(232,213,196,0.55) 0%, rgba(212,160,160,0.3) 50%, rgba(201,169,110,0.2) 100%),
+        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80') center/cover no-repeat;
+      transform-origin: center;
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.04); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(250,247,243,0.15) 0%,
+        rgba(17,16,16,0.35) 60%,
+        rgba(17,16,16,0.6) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 300;
+      margin-bottom: 22px;
+      animation: fadeDown 1s ease both;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      margin-bottom: 22px;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--nude);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      font-weight: 200;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.06em;
+      margin-bottom: 44px;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1s 0.6s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--white);
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(201,169,110,0.4);
+    }
+    .btn-primary:hover {
+      background: var(--white);
+      color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(201,169,110,0.35);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,0.5);
+      color: var(--white);
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 300;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 1s 1.2s ease both;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.1); }
+    }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 100px 40px; }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 300;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      font-weight: 300;
+      color: var(--black);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .section-line {
+      width: 50px;
+      height: 1.5px;
+      background: linear-gradient(to right, var(--gold), var(--rose-light));
+      margin: 18px 0 28px;
+    }
+    .section-line.centered { margin: 18px auto 28px; }
+
+    .section-desc {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--gray);
+      font-weight: 300;
+      max-width: 560px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 4px 80px 4px 80px;
+      filter: saturate(0.9);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 55%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid var(--cream);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .about-badge {
+      position: absolute;
+      top: 30px;
+      left: -20px;
+      background: var(--black);
+      color: var(--white);
+      padding: 22px 28px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    .about-badge-num {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+    .about-badge-text {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .about-content { padding-right: 20px; }
+
+    .about-features {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .about-feature-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--beige);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .about-feature-text h4 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .about-feature-text p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      background: var(--cream);
+    }
+    .services-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .services-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: default;
+      text-align: left;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 70px rgba(180,140,100,0.18);
+    }
+    .service-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-card:hover .service-card-img { transform: scale(1.05); }
+
+    .service-card-body {
+      padding: 28px 28px 32px;
+    }
+    .service-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .service-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .service-card-desc {
+      font-size: 0.87rem;
+      color: var(--gray);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+    .service-card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+    }
+    .service-card-tag::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ===== BENEFITS STRIP ===== */
+    .benefits {
+      background: var(--black);
+      padding: 80px 40px;
+    }
+    .benefits-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .benefits-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .benefits-header .section-title { color: var(--white); }
+    .benefits-header .section-title em { color: var(--gold); }
+    .benefits-header .section-desc { color: var(--gray-light); margin: 0 auto; text-align: center; }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+    .benefit-item {
+      text-align: center;
+      padding: 40px 24px;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .benefit-item:hover {
+      border-color: var(--gold);
+      background: rgba(201,169,110,0.05);
+    }
+    .benefit-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .benefit-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .benefit-desc {
+      font-size: 0.83rem;
+      color: var(--gray-light);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .gallery-header {
+      text-align: center;
+      padding: 0 40px;
+      margin-bottom: 60px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 280px);
+      gap: 6px;
+      padding: 0 6px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.1) brightness(1.05);
+    }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,16,16,0.5), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      background: var(--beige);
+    }
+    .testimonials-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .testimonials-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      text-align: left;
+    }
+    .testimonial-card {
+      background: var(--white);
+      padding: 36px 32px;
+      border-radius: 18px;
+      position: relative;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(180,140,100,0.15);
+    }
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      color: var(--rose-light);
+      line-height: 0.6;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .testimonial-text {
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: var(--gray);
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 28px;
+    }
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--rose-light);
+    }
+    .testimonial-name {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .testimonial-role {
+      font-size: 0.75rem;
+      color: var(--gray-light);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: var(--cream);
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info { }
+    .contact-items {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .contact-item-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--white);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(180,140,100,0.1);
+    }
+    .contact-item-body h4 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .contact-item-body p, .contact-item-body a {
+      font-size: 0.9rem;
+      color: var(--gray);
+      font-weight: 300;
+      line-height: 1.6;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-item-body a:hover { color: var(--gold); }
+
+    .contact-form-wrap {
+      background: var(--white);
+      padding: 48px 44px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(180,140,100,0.1);
+    }
+    .contact-form-title {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 28px;
+      color: var(--black);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--nude);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--black);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      font-weight: 300;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      border-radius: 50px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 8px;
+    }
+    .form-submit:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--black);
+      padding: 70px 40px 30px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand {}
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .footer-logo img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+    }
+    .footer-logo-text .footer-logo-name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .footer-logo-text .footer-logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 300;
+    }
+    .footer-desc {
+      font-size: 0.88rem;
+      color: var(--gray-light);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 300px;
+      margin-bottom: 24px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--white);
+      text-decoration: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .footer-social a:hover {
+      border-color: var(--gold);
+      background: rgba(201,169,110,0.15);
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--white);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 0.87rem;
+      color: var(--gray-light);
+      text-decoration: none;
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 30px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--gray-light);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+    }
+    .footer-copy span { color: var(--gold); }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .float-wa {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 900;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+      text-decoration: none;
+      animation: waPop 0.5s 1.5s ease both, waPulse 3s 2s ease-in-out infinite;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .float-wa:hover {
+      transform: scale(1.12);
+      box-shadow: 0 8px 40px rgba(37,211,102,0.6);
+    }
+    @keyframes waPop {
+      from { opacity: 0; transform: scale(0) rotate(-180deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
+      50%       { box-shadow: 0 6px 40px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.08); }
+    }
+    .float-wa svg { width: 30px; height: 30px; fill: white; }
+
+    .float-ig {
+      position: fixed;
+      bottom: 102px;
+      right: 32px;
+      z-index: 900;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(220,39,67,0.45);
+      text-decoration: none;
+      animation: waPop 0.5s 1.8s ease both;
+      transition: transform 0.3s;
+    }
+    .float-ig:hover { transform: scale(1.12); }
+    .float-ig svg { width: 24px; height: 24px; fill: white; }
+
+    /* ===== MOBILE NAV MENU ===== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 300;
+      text-decoration: none;
+      color: var(--black);
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--black);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: auto; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 70px 24px; }
+      .nav { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .nav-cta-wrap { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero-title { font-size: clamp(2.6rem, 10vw, 4rem); }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+      .about-img-accent { display: none; }
+      .about-badge { left: 10px; top: 20px; }
+
+      .benefits-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .benefit-item { padding: 28px 18px; }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gallery-item:nth-child(1) { grid-column: 1 / 3; }
+
+      .contact-inner { grid-template-columns: 1fr; gap: 50px; }
+      .contact-form-wrap { padding: 32px 28px; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .float-wa { bottom: 20px; right: 20px; width: 54px; height: 54px; }
+      .float-ig { bottom: 84px; right: 20px; width: 46px; height: 46px; }
+    }
+
+    @media (max-width: 480px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1) { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="#servicios" onclick="closeMobileMenu()">Servicios</a>
+  <a href="#nosotros" onclick="closeMobileMenu()">Nosotras</a>
+  <a href="#galeria" onclick="closeMobileMenu()">Galería</a>
+  <a href="#testimonios" onclick="closeMobileMenu()">Reseñas</a>
+  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScAAAAAElFTkSuQmCC" 
+         id="logoImg"
+         alt="Julieta Vanni logo" 
+         style="width:48px;height:48px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;" />
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Julieta Vanni</span>
+      <span class="nav-logo-sub">Salón de Belleza</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotras</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#testimonios">Reseñas</a></li>
+    <li><a href="#contacto" class="nav-cta">Reservar</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">✦ Salón de Belleza ✦</span>
+    <h1 class="hero-title">Julieta<br><em>Vanni</em></h1>
+    <p class="hero-sub">Conectá con tu bienestar y resaltá tu belleza natural</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5493482528004?text=Hola%2C+quiero+consultar+por+los+servicios+de+Julieta+Vanni+Sal%C3%B3n+de+Belleza"
+         target="_blank" rel="noopener" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.108 1.523 5.83L0 24l6.32-1.503A11.957 11.957 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.36-.214-3.75.89.955-3.654-.235-.375A9.818 9.818 0 112 12c0 5.422 4.396 9.818 9.818 9.818h.182z"/></svg>
+        Reservar turno
+      </a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Deslizá</span>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="nosotros">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal-left">
+      <img class="about-img-main"
+           src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700&q=80"
+           alt="Salón de belleza Julieta Vanni" />
+      <img class="about-img-accent"
+           src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80"
+           alt="Tratamiento de belleza" />
+      <div class="about-badge">
+        <span class="about-badge-num">+8</span>
+        <span class="about-badge-text">Años de experiencia</span>
+      </div>
+    </div>
+    <div class="about-content reveal-right">
+      <span class="section-label">✦ Sobre nosotras</span>
+      <h2 class="section-title">Un espacio creado<br><em>para vos</em></h2>
+      <div class="section-line"></div>
+      <p class="section-desc">
+        En Julieta Vanni Salón de Belleza creemos que la belleza es bienestar, y el bienestar es un estilo de vida. Cada tratamiento está pensado para brindarte una experiencia única de cuidado integral, donde tu comodidad y resultados son nuestra prioridad.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">🌿</div>
+          <div class="about-feature-text">
+            <h4>Cuidado integral</h4>
+            <p>Tratamos cada consulta de forma personalizada, adaptándonos a tus necesidades.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">✨</div>
+          <div class="about-feature-text">
+            <h4>Productos premium</h4>
+            <p>Trabajamos con marcas de primera línea para garantizar los mejores resultados.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🏡</div>
+          <div class="about-feature-text">
+            <h4>Ambiente único</h4>
+            <p>Un espacio diseñado para que te relajes y desconectes del mundo exterior.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="servicios">
+  <div class="services-inner">
+    <div class="reveal">
+      <span class="section-label">✦ Lo que ofrecemos</span>
+      <h2 class="section-title">Nuestros <em>servicios</em></h2>
+      <div class="section-line centered"></div>
+      <p class="section-desc" style="margin:0 auto;text-align:center;">
+        Cada servicio es una experiencia diseñada para realzar tu belleza natural y renovar tu energía.
+      </p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <img class="service-card-img"
+             src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80"
+             alt="Tratamientos faciales" />
+        <div class="service-card-body">
+          <span class="service-card-icon">✨</span>
+          <h3 class="service-card-title">Tratamientos Faciales</h3>
+          <p class="service-card-desc">Hidratación profunda, anti-age, limpiezas y tratamientos personalizados para tu tipo de piel.</p>
+          <span class="service-card-tag">Ver detalles</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <img class="service-card-img"
+             src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&q=80"
+             alt="Tratamientos corporales" />
+        <div class="service-card-body">
+          <span class="service-card-icon">🌸</span>
+          <h3 class="service-card-title">Tratamientos Corporales</h3>
+          <p class="service-card-desc">Reafirmación, reducción de medidas, drenaje linfático y más para moldear tu silueta.</p>
+          <span class="service-card-tag">Ver detalles</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <img class="service-card-img"
+             src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=600&q=80"
+             alt="Masajes relajantes" />
+        <div class="service-card-body">
+          <span class="service-card-icon">🕯️</span>
+          <h3 class="service-card-title">Masajes Relajantes</h3>
+          <p class="service-card-desc">Desconectá del estrés con nuestros masajes terapéuticos, descontracturantes y relajantes.</p>
+          <span class="service-card-tag">Ver detalles</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <img class="service-card-img"
+             src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80"
+             alt="Depilación" />
+        <div class="service-card-body">
+          <span class="service-card-icon">🌙</span>
+          <h3 class="service-card-title">Depilación</h3>
+          <p class="service-card-desc">Depilación con cera, hilo, y técnicas avanzadas para una piel suave y sin irritaciones.</p>
+          <span class="service-card-tag">Ver detalles</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <img class="service-card-img"
+             src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80"
+             alt="Maquillaje y uñas" />
+        <div class="service-card-body">
+          <span class="service-card-icon">💅</span>
+          <h3 class="service-card-title">Uñas & Maquillaje</h3>
+          <p class="service-card-desc">Manicura, pedicura, semipermanente y maquillaje social y artístico para toda ocasión.</p>
+          <span class="service-card-tag">Ver detalles</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <img class="service-card-img"
+             src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80"
+             alt="Cejas y Pestañas" />
+        <div class="service-card-body">
+          <span class="service-card-icon">👁️</span>
+          <h3 class="service-card-title">Cejas & Pestañas</h3>
+          <p class="service-card-desc">Diseño de cejas, laminado, extensiones de pestañas y lifting para una mirada perfecta.</p>
+          <span class="service-card-tag">Ver detalles</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section class="benefits">
+  <div class="benefits-inner">
+    <div class="benefits-header reveal">
+      <span class="section-label" style="color:var(--gold)">✦ Por qué elegirnos</span>
+      <h2 class="section-title" style="color:var(--white)">La experiencia <em>Julieta Vanni</em></h2>
+      <div class="section-line centered"></div>
+      <p class="section-desc" style="color:var(--gray-light);margin:0 auto;text-align:center;">
+        Más que un salón, un espacio de bienestar donde cada visita es un momento para vos.
+      </p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-item reveal" style="transition-delay:0.1s">
+        <span class="benefit-icon">🌺</span>
+        <h3 class="benefit-title">Atención Personalizada</h3>
+        <p class="benefit-desc">Cada cliente es única. Escuchamos tus necesidades y adaptamos cada tratamiento a vos.</p>
+      </div>
+      <div class="benefit-item reveal" style="transition-delay:0.2s">
+        <span class="benefit-icon">⭐</span>
+        <h3 class="benefit-title">Productos Premium</h3>
+        <p class="benefit-desc">Usamos exclusivamente productos de marcas reconocidas para garantizar resultados visibles y duraderos.</p>
+      </div>
+      <div class="benefit-item reveal" style="transition-delay:0.3s">
+        <span class="benefit-icon">🕊️</span>
+        <h3 class="benefit-title">Ambiente Relajante</h3>
+        <p class="benefit-desc">Un espacio pensado para que desconectes. Música suave, aromas y un ambiente cálido te esperan.</p>
+      </div>
+      <div class="benefit-item reveal" style="transition-delay:0.4s">
+        <span class="benefit-icon">🎓</span>
+        <h3 class="benefit-title">Profesionales Formadas</h3>
+        <p class="benefit-desc">Nuestro equipo se capacita continuamente en las últimas técnicas y tendencias de estética.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gallery" id="galeria">
+  <div class="gallery-header reveal">
+    <span class="section-label">✦ Nuestro espacio</span>
+    <h2 class="section-title">Galería de <em>resultados</em></h2>
+    <div class="section-line centered"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Salón de belleza" />
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.1s">
+      <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80" alt="Tratamiento facial" />
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.2s">
+      <img src="https://images.unsplash.com/photo-1596178060671-7a80dc8059ea?w=600&q=80" alt="Masaje relajante" />
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.15s">
+      <img src="https://images.unsplash.com/photo-1470259078422-826894b933aa?w=600&q=80" alt="Manicura" />
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.25s">
+      <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Pedicura spa" />
+      <div class="gallery-item-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonios">
+  <div class="testimonials-inner">
+    <div class="reveal">
+      <span class="section-label">✦ Lo que dicen nuestras clientas</span>
+      <h2 class="section-title">Reseñas <em>reales</em></h2>
+      <div class="section-line centered"></div>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card reveal" style="transition-delay:0.1s">
+        <span class="testimonial-quote">"</span>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Un lugar increíble. La limpieza de cutis que me hicieron fue lo mejor que probé. Mi piel quedó hermosa y el ambiente es súper relajante. ¡Ya reservé mi próximo turno!</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar"
+               src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
+               alt="Sofía M." />
+          <div>
+            <div class="testimonial-name">Sofía M.</div>
+            <div class="testimonial-role">Cliente habitual</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:0.2s">
+        <span class="testimonial-quote">"</span>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Julieta es una artista. Me hice el diseño de cejas y el laminado y quedé enamorada del resultado. Súper profesional y amable. Lo recomiendo con los ojos cerrados.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar"
+               src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+               alt="Valentina R." />
+          <div>
+            <div class="testimonial-name">Valentina R.</div>
+            <div class="testimonial-role">Cliente desde 2021</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:0.3s">
+        <span class="testimonial-quote">"</span>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">El masaje descontracturante fue exactamente lo que necesitaba. Me fui renovada totalmente. El espacio es muy cálido y el trato es de 10. Definitivamente vuelvo pronto.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar"
+               src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80"
+               alt="Luciana P." />
+          <div>
+            <div class="testimonial-name">Luciana P.</div>
+            <div class="testimonial-role">Nueva clienta</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <div class="reveal-left">
+      <span class="section-label">✦ Encontranos</span>
+      <h2 class="section-title">Contacto &<br><em>Horarios</em></h2>
+      <div class="section-line"></div>
+      <p class="section-desc">Reservá tu turno por WhatsApp o completá el formulario y te respondemos a la brevedad.</p>
+
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-body">
+            <h4>Ubicación</h4>
+            <p>Resistencia, Chaco, Argentina</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-body">
+            <h4>Horarios de atención</h4>
+            <p>Lunes a Viernes: 9:00 – 20:00 hs<br>Sábados: 9:00 – 15:00 hs</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💬</div>
+          <div class="contact-item-body">
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/5493482528004?text=Hola%2C+quiero+consultar+por+los+servicios+de+Julieta+Vanni"
+               target="_blank">+54 9 3482 52-8004</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📸</div>
+          <div class="contact-item-body">
+            <h4>Instagram</h4>
+            <a href="https://www.instagram.com/julietasalondebelleza?igsh=NHU2cnB5eGJvOTRi" target="_blank">@julietasalondebelleza</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap reveal-right">
+      <h3 class="contact-form-title">Reservá tu turno</h3>
+      <div class="form-group">
+        <label>Tu nombre</label>
+        <input type="text" placeholder="¿Cómo te llamás?" />
+      </div>
+      <div class="form-group">
+        <label>Teléfono / WhatsApp</label>
+        <input type="tel" placeholder="+54 11 0000-0000" />
+      </div>
+      <div class="form-group">
+        <label>Servicio de interés</label>
+        <select>
+          <option value="">Seleccioná un servicio</option>
+          <option>Tratamiento facial</option>
+          <option>Tratamiento corporal</option>
+          <option>Masaje relajante</option>
+          <option>Depilación</option>
+          <option>Uñas & Maquillaje</option>
+          <option>Cejas & Pestañas</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensaje (opcional)</label>
+        <textarea placeholder="¿Tenés alguna consulta o preferencia?"></textarea>
+      </div>
+      <button class="form-submit" onclick="sendToWhatsApp()">
+        ✦ Enviar consulta por WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img id="footerLogoImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScAAAAAElFTkSuQmCC"
+               alt="Julieta Vanni"
+               style="width:52px;height:52px;border-radius:50%;background:#222;" />
+          <div class="footer-logo-text">
+            <span class="footer-logo-name">Julieta Vanni</span>
+            <span class="footer-logo-sub">Salón de Belleza</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Tu espacio de bienestar y belleza en Resistencia, Chaco. Donde cada visita es una experiencia para recordar.
+        </p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/julietasalondebelleza?igsh=NHU2cnB5eGJvOTRi" target="_blank" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://wa.me/5493482528004" target="_blank" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.108 1.523 5.83L0 24l6.32-1.503A11.957 11.957 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073C24 5.445 18.627 0 12 0S0 5.445 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.258h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul class="footer-links">
+          <li><a href="#servicios">Tratamientos Faciales</a></li>
+          <li><a href="#servicios">Tratamientos Corporales</a></li>
+          <li><a href="#servicios">Masajes</a></li>
+          <li><a href="#servicios">Depilación</a></li>
+          <li><a href="#servicios">Uñas & Maquillaje</a></li>
+          <li><a href="#servicios">Cejas & Pestañas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horarios</h4>
+        <ul class="footer-links">
+          <li><a>Lunes – Viernes</a></li>
+          <li><a>9:00 a 20:00 hs</a></li>
+          <li><a>Sábados</a></li>
+          <li><a>9:00 a 15:00 hs</a></li>
+          <li><a style="margin-top:12px;display:block">Resistencia, Chaco</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>Julieta Vanni</span> Salón de Belleza. Todos los derechos reservados.</p>
+      <p class="footer-copy">Diseñado con <span>♥</span> para tu bienestar</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING BUTTONS ===== -->
+<a href="https://wa.me/5493482528004?text=Hola%2C+quiero+consultar+por+los+servicios+de+Julieta+Vanni+Sal%C3%B3n+de+Belleza"
+   target="_blank" rel="noopener" class="float-wa" title="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.108 1.523 5.83L0 24l6.32-1.503A11.957 11.957 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+</a>
+
+<a href="https://www.instagram.com/julietasalondebelleza?igsh=NHU2cnB5eGJvOTRi" target="_blank" rel="noopener" class="float-ig" title="Seguinos en Instagram">
+  <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="white" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
+</a>
+
+<script>
+  // ===== NAV SCROLL =====
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ===== MOBILE MENU =====
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('menuClose').addEventListener('click', closeMobileMenu);
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ===== SCROLL REVEAL =====
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    revealObserver.observe(el);
+  });
+
+  // ===== LOAD LOGO =====
+  (function loadLogo() {
+    const src = "data:image/jpeg;base64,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";
+    const navLogo = document.getElementById('logoImg');
+    const footerLogo = document.getElementById('footerLogoImg');
+    if (navLogo) navLogo.src = src;
+    if (footerLogo) footerLogo.src = src;
+  })();
+
+  // ===== WHATSAPP FORM =====
+  function sendToWhatsApp() {
+    const name = document.querySelector('input[placeholder="¿Cómo te llamás?"]').value.trim();
+    const phone = document.querySelector('input[placeholder="+54 11 0000-0000"]').value.trim();
+    const service = document.querySelector('select').value;
+    const message = document.querySelector('textarea').value.trim();
+
+    let text = 'Hola! Quisiera reservar un turno en Julieta Vanni Salón de Belleza.';
+    if (name) text += `\n\nNombre: ${name}`;
+    if (phone) text += `\nTeléfono: ${phone}`;
+    if (service) text += `\nServicio: ${service}`;
+    if (message) text += `\nConsulta: ${message}`;
+
+    const encoded = encodeURIComponent(text);
+    window.open(`https://wa.me/5493482528004?text=${encoded}`, '_blank');
+  }
+
+  // ===== STAGGER CHILDREN =====
+  document.querySelectorAll('.services-grid .service-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.08}s`;
+  });
+</script>
+</body>
+</html>
